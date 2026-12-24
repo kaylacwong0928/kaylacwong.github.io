@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayla Wong</title>
+  <meta name="description" content="The portfolio of Kayla Wong: gaming content, Kissa Matcha, UGC, and a little about me.">
+  <meta name="theme-color" content="#5b8f86">
+  <meta property="og:title" content="Kayla Wong">
+  <meta property="og:description" content="The portfolio of Kayla Wong: gaming content, Kissa Matcha, UGC, and a little about me.">
+  <link rel="icon" href="assets/images/lotus-blush.webp" type="image/webp">
+  <link rel="preload" href="assets/fonts/rosarivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <a class="skip" href="#koi">Skip to the fish</a>
+  <main class="pond home" data-pond="home">
+    <canvas aria-hidden="true"></canvas>
+    <header class="bar">
+      <a class="name" href="index.html">Kayla Wong</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <ul>
+          <li><a href="gaming-content.html">Gaming &amp; Content</a></li>
+          <li><a href="kissa-matcha.html">Kissa Matcha</a></li>
+          <li><a href="ugc-content.html">UGC Content</a></li>
+          <li><a href="about-me.html">About Me</a></li>
+          <li><a href="resume-contact.html">Resume &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="deco" aria-hidden="true">
+      <div class="pad pad-a"><img src="assets/images/lily-pad-1.webp" alt=""><img class="bloom" src="assets/images/lotus-blush.webp" alt="" style="--bx:8%;--by:44%"></div>
+      <div class="pad pad-b"><img src="assets/images/lily-pad-2.webp" alt=""></div>
+      <div class="pad pad-c"><img src="assets/images/lily-pad-2.webp" alt=""><img class="bloom" src="assets/images/lotus-cream.webp" alt="" style="--bx:6%;--by:14%"></div>
+      <div class="pad pad-d"><img src="assets/images/lily-pad-2.webp" alt=""></div>
+      <img class="petal" src="assets/images/petal-1.webp" alt="" width="128" height="128" style="--x:12%;--y:48%;--s:28px;--r:24deg;--mx:70px;--my:60px;--d:58s">
+      <img class="petal" src="assets/images/petal-2.webp" alt="" width="128" height="128" style="--x:66%;--y:16%;--s:22px;--r:140deg;--mx:-60px;--my:40px;--d:66s">
+      <img class="petal" src="assets/images/petal-1.webp" alt="" width="128" height="128" style="--x:83%;--y:52%;--s:30px;--r:80deg;--mx:-80px;--my:-40px;--d:72s">
+      <img class="petal" src="assets/images/petal-2.webp" alt="" width="128" height="128" style="--x:28%;--y:66%;--s:24px;--r:200deg;--mx:50px;--my:60px;--d:61s">
+      <img class="petal" src="assets/images/petal-1.webp" alt="" width="128" height="128" style="--x:55%;--y:88%;--s:28px;--r:310deg;--mx:-70px;--my:-30px;--d:69s">
+      <img class="petal" src="assets/images/petal-1.webp" alt="" width="128" height="128" style="--x:91%;--y:80%;--s:22px;--r:20deg;--mx:-50px;--my:-70px;--d:57s">
+      <img class="petal" src="assets/images/petal-2.webp" alt="" width="128" height="128" style="--x:42%;--y:14%;--s:20px;--r:260deg;--mx:60px;--my:40px;--d:75s">
+    </div>
+    <svg class="tethers" aria-hidden="true"></svg>
+
+    <!-- EDIT: homepage introduction -->
+    <div class="intro">
+      <h1>hi, i’m <em>kayla</em></h1>
+      <p>welcome to my little corner of the internet</p>
+      <p class="hint">choose a fish to explore</p>
+    </div>
+
+    <!-- The five koi. Each one links to its own page. -->
+    <div id="koi" tabindex="-1"></div>
+    <a class="koi k-gaming" href="gaming-content.html" data-koi="gaming" data-big>
+      <span class="koi-hit"></span>
+      <img class="koi-still" src="assets/images/koi-gaming.webp" alt="" width="680" height="438">
+      <span class="koi-label">Gaming &amp; Content</span>
+    </a>
+    <a class="koi k-kissa" href="kissa-matcha.html" data-koi="kissa">
+      <span class="koi-hit"></span>
+      <img class="koi-still" src="assets/images/koi-kissa.webp" alt="" width="680" height="393">
+      <span class="koi-label">Kissa Matcha</span>
+    </a>
+    <a class="koi k-ugc" href="ugc-content.html" data-koi="ugc">
+      <span class="koi-hit"></span>
+      <img class="koi-still" src="assets/images/koi-ugc.webp" alt="" width="680" height="583">
+      <span class="koi-label">UGC Content</span>
+    </a>
+    <a class="koi k-about" href="about-me.html" data-koi="about">
+      <span class="koi-hit"></span>
+      <img class="koi-still" src="assets/images/koi-about.webp" alt="" width="680" height="575">
+      <span class="koi-label">About Me</span>
+    </a>
+    <a class="koi k-resume" href="resume-contact.html" data-koi="resume">
+      <span class="koi-hit"></span>
+      <img class="koi-still" src="assets/images/koi-resume.webp" alt="" width="680" height="373">
+      <span class="koi-label">Resume &amp; Contact</span>
+    </a>
+  </main>
+  <script src="assets/js/koi/gaming.js" defer></script>
+  <script src="assets/js/koi/kissa.js" defer></script>
+  <script src="assets/js/koi/ugc.js" defer></script>
+  <script src="assets/js/koi/about.js" defer></script>
+  <script src="assets/js/koi/resume.js" defer></script>
+  <script src="assets/js/pond.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+</body>
+</html>
