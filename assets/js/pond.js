@@ -54,14 +54,14 @@
     var QUAD = 'attribute vec2 p; varying vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }';
 
     var water = program(QUAD, PREC + [
-      'varying vec2 v; uniform vec2 size; uniform float t; uniform vec4 pool; uniform vec4 rip[8];',
+      'varying vec2 v; uniform vec2 size; uniform float t; uniform vec4 pool; uniform vec4 rip[16];',
       'float h(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.y); }',
       'float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }',
       'float fbm(vec2 p){ return n(p)*.55+n(p*2.1+7.3)*.28+n(p*4.3+1.7)*.17; }',
       'void main(){',
       '  vec2 px=vec2(v.x,1.-v.y)*size;',
       '  vec2 rp=vec2(0.); float ring=0.;',
-      '  for(int i=0;i<8;i++){ vec4 r=rip[i]; if(r.w>0.){ vec2 d=px-r.xy; float l=length(d)+.001; float R=r.z*46.; float k=(l-R)/(9.+r.z*4.);',
+      '  for(int i=0;i<16;i++){ vec4 r=rip[i]; if(r.w>0.){ vec2 d=px-r.xy; float l=length(d)+.001; float R=r.z*46.; float k=(l-R)/(9.+r.z*4.);',
       '    float w=exp(-k*k)*cos(k*3.2)*r.w; ring+=w*(.65+.35*dot(d/l,vec2(-.6,-.8))); rp+=d/l*w*7.; } }',
       '  vec2 q=(px+rp)/340.;',
       /* deeper, calmer water behind the words; pale shallows at the edges */
@@ -86,8 +86,8 @@
       'void main(){ gl_FragColor=vec4(texture2D(s,v).rgb+(h(gl_FragCoord.xy)-.5)/170.,1.); }');
 
     var koi = program(
-      'attribute vec2 p; attribute vec2 uv; varying vec2 v; varying vec2 sc; uniform vec2 size; uniform vec2 off; uniform vec4 rip[8];' +
-      'void main(){ v=uv; vec2 q=p; for(int i=0;i<8;i++){ vec4 r=rip[i]; if(r.w>0.){ vec2 d=p-r.xy; float l=length(d)+1.; float k=(l-r.z*46.)/(12.+r.z*4.); q+=d/l*exp(-k*k)*r.w*3.; } }' +
+      'attribute vec2 p; attribute vec2 uv; varying vec2 v; varying vec2 sc; uniform vec2 size; uniform vec2 off; uniform vec4 rip[16];' +
+      'void main(){ v=uv; vec2 q=p; for(int i=0;i<16;i++){ vec4 r=rip[i]; if(r.w>0.){ vec2 d=p-r.xy; float l=length(d)+1.; float k=(l-r.z*46.)/(12.+r.z*4.); q+=d/l*exp(-k*k)*r.w*3.; } }' +
       ' q+=off; sc=q/size; gl_Position=vec4(sc.x*2.-1.,1.-sc.y*2.,0.,1.); }',
       PREC + 'varying vec2 v; varying vec2 sc; uniform sampler2D s; uniform sampler2D w; uniform float shadow; uniform float glow; uniform float lit; uniform vec2 size; uniform vec4 words;' +
       /* koi sink a little deeper when they pass beneath the introduction */
@@ -265,8 +265,8 @@
     }
 
     /* ---------- ripples ---------- */
-    var rip = new Float32Array(32), ripN = 0, nextRip = 1.2;
-    function ripple(x, y, s) { var i = (ripN++ % 8) * 4; rip[i] = x; rip[i + 1] = y; rip[i + 2] = .08; rip[i + 3] = s; }
+    var rip = new Float32Array(64), ripN = 0, nextRip = 1.2;
+    function ripple(x, y, s) { var i = (ripN++ % 16) * 4; rip[i] = x; rip[i + 1] = y; rip[i + 2] = .08; rip[i + 3] = s; }
 
     /* ---------- swimming ---------- */
     function swim(k, dt, t) {
@@ -430,7 +430,7 @@
     var T = rnd(20, 200), last = 0, raf = 0, seen = true;
     function step(dt) {
       T += dt; var i;
-      for (i = 0; i < 32; i += 4) if (rip[i + 3] > 0) { rip[i + 2] += dt * .85; rip[i + 3] -= dt * .30 * (rip[i + 3] + .22); if (rip[i + 3] < .01) rip[i + 3] = 0; }
+      for (i = 0; i < 64; i += 4) if (rip[i + 3] > 0) { rip[i + 2] += dt * .85; rip[i + 3] -= dt * .30 * (rip[i + 3] + .22); if (rip[i + 3] < .01) rip[i + 3] = 0; }
       if ((nextRip -= dt) < 0) { nextRip = rnd(3.5, 7); ripple(rnd(.05, .95) * W, rnd(.12, .95) * H, rnd(.35, .6)); }
       fish.forEach(function (k) { swim(k, dt, T); build(k, T); follow(k, dt); });
     }
@@ -458,6 +458,15 @@
       k.el.addEventListener('focus', on); k.el.addEventListener('blur', off);
     });
     pond.addEventListener('pointerdown', function (e) { var r = pond.getBoundingClientRect(); ripple(e.clientX - r.left, e.clientY - r.top, .9); });
+
+    /* the cursor leaves a trail of small ripples as it crosses the water */
+    var mx = -999, my = -999, mt = 0;
+    pond.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch' || (e.target.closest && e.target.closest('.bar'))) return;
+      var r = pond.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, d = Math.hypot(x - mx, y - my);
+      if (e.timeStamp - mt < 105 || d < 20) return;
+      ripple(x, y, clamp(.55 + d / 260, .62, .95)); mx = x; my = y; mt = e.timeStamp;
+    }, { passive: true });
 
     function shut() {
       dead = true; cancelAnimationFrame(raf); window.removeEventListener('resize', resized); if (ro) ro.disconnect();

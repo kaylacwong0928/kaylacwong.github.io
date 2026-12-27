@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="./">
+<title>Kissa Matcha</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Hand-whisked Yame First Harvest matcha. A pop-up in San Luis Obispo.">
+<meta name="theme-color" content="#F2EFE7">
+<style>
+/* Fraunces for headings, Helvetica Neue for everything else. */
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--matcha:#9DB27F;--leaf:#6F8E4C;--mint:#B2D3BF;--pink:#EDB3BF;--blue:#9CBCE0;--lav:#C8BCE4;--paper:#F2EFE7;--olive:#454638;--pad:clamp(20px,4vw,64px);
+--script:Fraunces,Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .27 0 0 0 0 .22 0 0 0 .28 -.05'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23f)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--olive);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+.script{font-family:var(--script);font-weight:400;font-variation-settings:"opsz" 144;letter-spacing:-.045em;line-height:.9}
+h1.script{font-size:clamp(58px,9.4vw,146px);filter:url(#bleed);padding-bottom:.26em;margin-bottom:-.26em}
+@media(max-width:700px){.script{font-variation-settings:"opsz" 60}h1.script{filter:none}}
+a{color:inherit;text-decoration:none}
+svg.ink{fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible;filter:url(#wobble)}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.4,.1,.2,1)}
+.draw.in path{stroke-dashoffset:0}
+.draw path:nth-of-type(2){transition-delay:.35s}.draw path:nth-of-type(3){transition-delay:.7s}.draw path:nth-of-type(n+4){transition-delay:1.05s}
+.reveal{-webkit-mask:linear-gradient(100deg,#000 42%,rgb(0 0 0/0) 58%) 100% 0/260% 100%;mask:linear-gradient(100deg,#000 42%,rgb(0 0 0/0) 58%) 100% 0/260% 100%;transition:-webkit-mask-position 2.2s cubic-bezier(.3,.1,.2,1),mask-position 2.2s cubic-bezier(.3,.1,.2,1)}
+.reveal.in{-webkit-mask-position:0 0;mask-position:0 0}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px;border-radius:3px}
+.wrap{position:relative;max-width:1320px;margin:auto}
+.sheet{min-height:100svh;position:relative;z-index:4;padding:clamp(90px,15vh,180px) var(--pad);overflow:clip;scroll-margin-top:0}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:var(--grain)}
+[data-view]{display:none;outline:0}
+body[data-page=home] [data-view=home],body[data-page=ritual] [data-view=ritual],body[data-page=our-story] [data-view=our-story],body[data-page=menu] [data-view=menu],body[data-page=order] [data-view=order],body[data-page=receipt] [data-view=receipt]{display:block}
+#bub{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+#veil{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity .95s cubic-bezier(.4,0,.3,1);background:radial-gradient(52% 48% at 22% 26%,rgb(237 179 191/.85),transparent),radial-gradient(56% 52% at 80% 70%,rgb(156 188 224/.8),transparent),radial-gradient(44% 40% at 72% 18%,rgb(200 188 228/.75),transparent),radial-gradient(48% 44% at 30% 86%,rgb(178 211 191/.8),transparent),var(--paper)}
+#veil.on{opacity:1;pointer-events:auto;transition-duration:.7s}
+.ig{display:inline-grid;place-items:center;width:44px;height:44px}
+.ig svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;transition:stroke .7s,rotate .9s cubic-bezier(.2,.7,.2,1)}
+.ig:hover svg,.ig:focus-visible svg{stroke:url(#pearl);rotate:-8deg}
+</style>
+</head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9798f"/><stop offset=".5" stop-color="#8d7cc4"/><stop offset="1" stop-color="#4f86bf"/></linearGradient>
+<filter id="bleed" x="-5%" y="-10%" width="110%" height="125%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/><feGaussianBlur in="d" stdDeviation=".6"/><feComponentTransfer><feFuncA type="linear" slope="3.2" intercept="-.85"/></feComponentTransfer></filter>
+<filter id="wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<filter id="torn" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="2"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<filter id="blot" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="58"/><feGaussianBlur stdDeviation="1.6"/></filter>
+</defs></svg>
+
+<style>
+#loader{position:fixed;inset:0;z-index:20;background:radial-gradient(60% 50% at 24% 22%,rgb(237 179 191/.6),transparent),radial-gradient(55% 55% at 82% 74%,rgb(156 188 224/.55),transparent),radial-gradient(40% 40% at 70% 14%,rgb(178 211 191/.5),transparent),var(--paper);display:grid;place-content:center;justify-items:center;gap:26px;text-align:center;padding:24px;transition:opacity 1.6s ease,visibility 0s 1.6s}
+body:not([data-page=home]) #loader{display:none}
+#loader.done{opacity:0;visibility:hidden}
+#loader img{width:min(56vw,250px);height:auto}
+#loader .bar{width:160px;height:1px;background:rgb(69 70 56/.2)}
+#loader .bar i{display:block;height:100%;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+#loader p{font-size:13px;font-weight:700}
+</style>
+<div id="loader" role="status">
+  <img src="art/kissa-logo.png" width="1400" height="402" alt="kissa.">
+  <div class="bar"><i id="bar"></i></div>
+  <p id="loadmsg">Sifting the matcha</p>
+</div>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);transition:background .8s}
+header.on{background:linear-gradient(rgb(242 239 231/.96) 55%,rgb(242 239 231/0))}
+header img{display:block;width:92px;height:auto}
+header .mark{padding:9px 0}
+nav{display:flex;align-items:center;gap:clamp(13px,2.6vw,38px)}
+#count:not(:empty){display:inline-block;min-width:19px;margin-left:5px;padding:0 5px;border-radius:52% 48% 55% 45%;background:var(--pink);font-size:12px;line-height:19px;text-align:center}
+nav .ig{margin:0 -11px 0 -8px}
+nav a:not(.ig){font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:44px;white-space:nowrap;background:linear-gradient(90deg,var(--pink),var(--blue),var(--mint)) 0 31px/0 3px no-repeat;transition:background-size .9s cubic-bezier(.2,.7,.2,1)}
+nav a:not(.ig):hover,nav a:not(.ig):focus-visible,nav a[aria-current]{background-size:100% 3px}
+@media(max-width:560px){header{flex-wrap:wrap;gap:0;padding-top:8px;padding-bottom:10px}header .mark{padding:9px 0 5px}header img{width:78px}nav{width:100%;justify-content:space-between;gap:8px}nav .ig{position:absolute;top:8px;right:calc(var(--pad) - 11px);margin:0}nav a:not(.ig){font-size:15px;line-height:40px;background-position:0 29px}}
+</style>
+<header id="bar-top">
+  <a class="mark" data-go="home" href="./" aria-label="kissa., home"><img src="art/kissa-logo.png" width="1400" height="402" alt="kissa."></a>
+  <nav aria-label="Main"><a data-go="home" href="./">Home</a><a data-go="ritual" href="ritual/">Ritual</a><a data-go="our-story" href="our-story/">Our Story</a><a data-go="menu" href="menu/">Menu</a><a data-go="order" href="order/">Order<span id="count" aria-hidden="true"></span></a><a class="ig" href="https://www.instagram.com/kissamatchacafe/" target="_blank" rel="noopener noreferrer" aria-label="Kissa Matcha on Instagram, opens in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></a></nav>
+</header>
+
+<style>
+#film{height:1500vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--paper)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl #c{visibility:hidden}
+html:not(.gl) #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--paper) 22%,rgb(242 239 231/0) 46%)}
+#title{position:absolute;z-index:2;left:var(--pad);top:44%;transform:translateY(-50%);width:clamp(230px,26.5vw,470px)}
+#title h1{margin:0}
+#title img{display:block;width:100%;height:auto}
+.gl #title img{opacity:0}
+#title p{margin-top:24px;font-size:17px;font-weight:700;line-height:1.25;letter-spacing:-.02em}
+#title p span{display:block;font-weight:400;letter-spacing:-.005em}
+#note{position:absolute;z-index:2;left:var(--pad);bottom:clamp(28px,6svh,64px);display:grid;grid-template-columns:92px minmax(0,190px);gap:18px;align-items:end}
+#note svg{grid-area:1/1;width:92px;height:92px;opacity:0;transition:opacity .9s}
+#note svg.on{opacity:1}
+#note path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,.1,.2,1)}
+#note svg.on path{stroke-dashoffset:0}
+#note svg.on path:nth-of-type(2){transition-delay:.35s}#note svg.on path:nth-of-type(3){transition-delay:.7s}#note svg.on path:nth-of-type(n+4){transition-delay:1s}
+#note .tint{stroke:none;transition:opacity 1.6s 1s;opacity:0}#note .on .tint{opacity:.85}
+#note div{grid-area:1/2;font-size:15px;line-height:1.35;opacity:0;transition:opacity .9s}
+#note div.on{opacity:1}
+#note b{display:block;font-size:17px;letter-spacing:-.02em}
+#rail{position:absolute;z-index:3;right:calc(var(--pad)*.5);top:50%;transform:translateY(-50%);height:min(44vh,360px);width:44px}
+#rail::before,#fill{content:"";position:absolute;right:4px;top:0;width:1px;height:100%;background:rgb(69 70 56/.35)}
+#fill{width:3px;right:3px;border-radius:3px;background:linear-gradient(var(--pink),var(--blue),var(--matcha));transform:scaleY(0);transform-origin:top}
+#rail button{position:absolute;right:-17px;width:44px;height:44px;margin:-22px 0 0;padding:0;border:0;background:none;cursor:pointer;color:var(--olive);font:700 13px var(--sans)}
+#rail button::after{content:"";position:absolute;left:18px;top:18px;width:9px;height:9px;border:1px solid var(--olive);border-radius:52% 48% 55% 45%;background:var(--paper);transition:transform .8s,background .8s}
+#rail button.on::after{background:var(--pink)}#rail button[aria-current]::after{transform:scale(1.6)}#rail button:hover::after{background:var(--blue)}
+#rail span{position:absolute;right:36px;top:50%;transform:translateY(-50%);opacity:0;transition:opacity .4s;pointer-events:none;background:var(--paper);padding:2px 8px}
+#rail button:focus-visible span{opacity:1}
+@media(hover:hover){#rail button:hover span{opacity:1}}
+@media(max-height:600px) and (min-aspect-ratio:1/1){#note{display:none}#title{top:52%}}
+@media(max-aspect-ratio:1/1){
+  #title{top:auto;bottom:calc(max(28px,4svh) + 116px);transform:none;width:min(70vw,440px)}
+  #title p{margin-top:14px;font-size:16px}
+  #note{bottom:max(24px,3svh);grid-template-columns:74px minmax(0,230px);gap:14px}#note svg{width:74px;height:74px}
+  #rail{top:36%;height:32vh}
+}
+</style>
+<main>
+<section id="film" data-view="home" tabindex="-1" aria-label="Film: Yame matcha is sifted, water is poured, the matcha is whisked in a pink and mint bowl, poured over milk and ice into a kissa. cup, then finished with creme and a dusting of matcha">
+  <div id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <canvas id="g" aria-hidden="true"></canvas>
+    <div id="title">
+      <h1><img src="art/kissa-logo.png" width="1400" height="402" alt="Kissa Matcha"></h1>
+      <p>Yame First Harvest <span>Hand-whisked in San Luis Obispo</span></p>
+    </div>
+    <div id="note"></div>
+    <div id="rail"><i id="fill"></i></div>
+  </div>
+</section>
+
+<style>
+.home{display:none}
+body[data-page=home] .home{display:grid;align-content:center}
+.home .wrap{width:100%}
+#hello{background:radial-gradient(46% 40% at 96% 16%,rgb(237 179 191/.66),transparent),radial-gradient(44% 44% at 0 78%,rgb(178 211 191/.72),transparent),radial-gradient(34% 30% at 62% 100%,rgb(200 188 228/.45),transparent),var(--paper)}
+#hello .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+#hello .print{grid-column:1/6;rotate:-2.2deg;max-width:430px;justify-self:end;width:100%}
+#hello .say{grid-column:7/13}
+.home h2.script{font-size:clamp(52px,7.4vw,112px);padding-bottom:.18em}
+.home h2.script span{display:block}
+.home .say p{margin-top:clamp(16px,3vh,30px);font-size:clamp(18px,1.6vw,23px);line-height:1.45;letter-spacing:-.015em;max-width:27em}
+.home .say .link,.home .top .link{font-size:17px}
+#six{background:radial-gradient(40% 40% at 8% 10%,rgb(156 188 224/.5),transparent),radial-gradient(40% 44% at 94% 88%,rgb(246 226 174/.55),transparent),#f7f4ec;padding-block:clamp(70px,12vh,140px)}
+#six .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 40px}
+#tease{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);margin-top:clamp(34px,7vh,80px)}
+#tease li:nth-child(even){translate:0 clamp(16px,3vw,44px)}
+#tease b{display:block;margin-top:16px;font-size:clamp(15px,1.25vw,18px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+#tease a:hover .cup img{rotate:-2.5deg}
+#six .wrap{padding-bottom:clamp(10px,2vw,30px)}
+#ahead{background:radial-gradient(50% 50% at 88% 70%,rgb(156 188 224/.62),transparent),radial-gradient(44% 46% at 8% 20%,rgb(200 188 228/.55),transparent),radial-gradient(40% 30% at 40% 100%,rgb(237 179 191/.6),transparent),var(--paper)}
+#ahead .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,8vw,130px);align-items:center}
+#ahead .go{display:inline-block;width:auto;min-width:230px;text-align:center;margin-top:34px}
+#ahead .days{rotate:1.8deg}#ahead .days>div{padding:38px 28px 34px;font-size:17px;line-height:1.45}
+#ahead .days h3{font-size:24px;border:0;padding:0 0 8px;letter-spacing:-.04em}
+.days .gram{font-weight:700;margin-top:10px;letter-spacing:-.02em}
+@media(max-width:860px){#hello .print{grid-column:1/11;justify-self:start}#hello .say{grid-column:1/13;margin-top:54px}#tease{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}#ahead .wrap{grid-template-columns:minmax(0,1fr)}#ahead .days{rotate:none}}
+</style>
+<section class="sheet home" id="hello" aria-labelledby="h-hello"><div class="wrap">
+  <figure class="print" data-drift="-22"><img src="prints/latte.webp" width="906" height="1174" alt="An iced matcha latte in a kissa. cup, with creme top and a dusting of matcha" loading="lazy"><figcaption>Milk, matcha, creme top</figcaption></figure>
+  <div class="say"><h2 class="script reveal" id="h-hello"><span>Hi, we’re </span><span>Kissa Matcha</span></h2>
+    <p>A pop-up in San Luis Obispo, founded by two AAPI women who wanted a really good cup of matcha in their college town.</p>
+    <p>Every cup is made with intention, creativity, and care.</p>
+    <p><a class="link" data-go="our-story" href="our-story/">Read our story</a></p></div>
+</div></section>
+<section class="sheet home" id="six" aria-labelledby="h-six"><div class="wrap">
+  <div class="top"><h2 class="script reveal" id="h-six">everything handwhisked.</h2><a class="link" data-go="menu" href="menu/">See the menu</a></div>
+  <ul id="tease"></ul>
+</div></section>
+<section class="sheet home" id="ahead" aria-labelledby="h-ahead"><div class="wrap">
+  <div class="say"><h2 class="script reveal" id="h-ahead">Order ahead</h2>
+    <p>Choose your drinks, tell us when you’d like to pick up, then pay right away through Venmo to secure your order.</p>
+    <a class="go" data-go="order" href="order/">Start your order</a></div>
+  <aside class="receipt days"><div><h3>When’s the next pop-up?</h3><p>We post our pop-up days on Instagram. Check there before you order.</p><a class="gram" href="https://www.instagram.com/kissamatchacafe/" target="_blank" rel="noopener noreferrer" aria-label="@kissamatchacafe on Instagram, opens in a new tab"><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></span>@kissamatchacafe</a></div></aside>
+</div></section>
+
+
+<style>
+#ritual{background:radial-gradient(44% 30% at 92% 10%,rgb(156 188 224/.62),transparent),radial-gradient(38% 34% at 4% 52%,rgb(237 179 191/.62),transparent),radial-gradient(46% 30% at 78% 96%,rgb(178 211 191/.7),transparent),var(--paper)}
+#ritual .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+#ritual h1{grid-column:1/-1;margin-bottom:clamp(24px,5vh,70px)}
+#ritual h1 span{display:block}#ritual h1 span+span{margin-left:1.15em}
+.print{background:#fbf9f3;padding:12px 12px 42px;box-shadow:0 1px 2px rgb(69 70 56/.2),0 22px 44px -20px rgb(69 70 56/.45);position:relative}
+.print img{display:block;width:100%;height:auto}
+.print figcaption{position:absolute;left:14px;bottom:11px;font-size:13px;font-weight:700;line-height:1.4}
+.print::before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:104px;height:27px;margin-left:-52px;rotate:-3deg;background:linear-gradient(90deg,rgb(237 179 191/.88),rgb(200 188 228/.85),rgb(156 188 224/.85));clip-path:polygon(0 8%,3% 0,97% 4%,100% 14%,98% 50%,100% 90%,96% 100%,4% 97%,0 88%,2% 50%)}
+.r1{grid-area:2/1/3/6;rotate:-1.6deg}
+.r2{grid-area:2/5/3/8;z-index:1;align-self:end;margin-bottom:-60px;rotate:2.4deg}
+.steps{grid-area:2/8/3/13;padding-left:clamp(16px,4vw,64px)}
+.steps ol{counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:46px minmax(0,1fr);padding:0 0 26px;font-size:clamp(17px,1.45vw,21px);line-height:1.36;letter-spacing:-.012em}
+.steps li::before{content:counter(s);font:400 40px/1 var(--script);color:var(--leaf);margin-top:-5px}
+.receipt{position:relative;filter:drop-shadow(0 16px 20px rgb(69 70 56/.26))}
+.receipt>div{position:relative;padding:30px 24px 30px;font-size:14px}
+.receipt>div::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#fcfbf7,#f1ece8 34%,#fdfcf8 52%,#ebecf0 78%,#f9f7f2);filter:url(#torn)}
+.receipt h3{font-size:18px;letter-spacing:-.03em;padding-bottom:12px;border-bottom:1px dashed rgb(69 70 56/.55)}
+.receipt dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding-top:14px}
+.receipt dt{font-weight:700}.receipt dd{text-align:right}
+.steps .receipt{width:min(100%,330px);margin:14px 0 0 auto;rotate:2.2deg}
+@media(max-width:860px){.r1{grid-area:2/1/3/12}.r2{grid-area:3/6/4/13;margin:64px 0 40px}.steps{grid-area:4/1/5/13;padding:0}}
+</style>
+<section class="sheet" id="ritual" data-view="ritual" tabindex="-1"><div class="wrap">
+  <h1 class="script reveal"><span>The Kissa </span><span>Matcha Ritual</span></h1>
+  <figure class="print r1" data-drift="-26"><img src="prints/latte.webp" width="906" height="1174" alt="An iced matcha latte in a kissa. cup: white milk, deep green matcha, creme top and a dusting of matcha" loading="lazy"><figcaption>Milk, matcha, creme top</figcaption></figure>
+  <figure class="print r2" data-drift="34"><img src="prints/whisk.webp" width="760" height="860" alt="A bowl of glossy green matcha on a dark wood table, with a smoked bamboo chasen resting on its holder" loading="lazy"><figcaption>The chasen</figcaption></figure>
+  <div class="steps">
+    <ol>
+      <li>Sift 4.5g of matcha powder into a chawan.</li>
+      <li>Add 40ml of water heated to 176°F.</li>
+      <li>Whisk using a bamboo chasen until the matcha is smooth and silky with fine microfoam.</li>
+      <li>Pour over ice and 115ml of milk.</li>
+      <li>Stir well before drinking.</li>
+    </ol>
+    <aside class="receipt"><div>
+      <h3>Ingredients</h3>
+      <dl><dt>Yame First Harvest matcha powder</dt><dd>4.5g</dd><dt>Water, heated to 176°F (80°C)</dt><dd>40ml</dd><dt>Milk</dt><dd>115ml</dd></dl>
+    </div></aside>
+  </div>
+</div></section>
+
+<style>
+#story{background:linear-gradient(rgb(178 211 191/.0),rgb(178 211 191/.0)),radial-gradient(60% 46% at 100% 40%,rgb(237 179 191/.72),transparent),radial-gradient(46% 50% at 30% 100%,rgb(200 188 228/.5),transparent),radial-gradient(40% 40% at 6% 4%,rgb(178 211 191/.75),transparent),var(--paper)}
+#story .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start}
+#story h1{grid-area:1/1/2/7;margin-top:.1em}
+#story h1 span{display:block}#story h1 span+span{margin-left:.5em}
+.letter{grid-area:1/6/3/13;margin-top:46px;z-index:1;rotate:.8deg;background:linear-gradient(transparent calc(2.05em - 1px),rgb(156 188 224/.55) 0) 0 5.1em/100% 2.05em local,linear-gradient(100deg,#fcfaf5,#f6f1ea 60%,#faf8f3);padding:5em clamp(24px,6.5vw,110px) 4.6em clamp(34px,6.4vw,104px);font-size:clamp(17px,1.35vw,20px);line-height:2.05em;box-shadow:0 1px 2px rgb(69 70 56/.18),0 30px 60px -30px rgb(69 70 56/.45);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 86%,.9% 84%,0 82%,0 52%,.9% 50%,0 48%,0 18%,.9% 16%,0 14%)}
+.letter::before{content:"";position:absolute;top:0;bottom:0;left:clamp(20px,4.4vw,72px);width:1px;background:rgb(237 179 191)}
+.letter p+p{margin-top:2.05em}
+.letter mark{background:linear-gradient(transparent 58%,rgb(178 211 191/.95) 58% 92%,transparent 92%);color:inherit}
+.letter img{display:block;width:150px;height:auto;margin:2.6em 0 0}
+.camellia{grid-area:2/1/3/6;width:min(94%,430px);margin-top:clamp(20px,5vh,60px);stroke:#5f86b3;stroke-width:1.4}
+.bowl{grid-area:2/2/3/6;align-self:end;width:min(100%,330px);margin:clamp(250px,29vw,430px) 0 -10px 20px;rotate:-4deg;z-index:2}
+.stamp{position:absolute;right:clamp(-14px,-1vw,-4px);top:-14px;width:clamp(84px,8.4vw,122px);rotate:5deg;z-index:3;filter:drop-shadow(0 6px 8px rgb(69 70 56/.28))}
+.stampcol{grid-area:1/11/2/13;position:relative;z-index:3;justify-self:end;width:120px;height:0}
+.stamp svg{display:block;width:100%;height:auto;overflow:visible}
+.stamp text{font:700 9px var(--sans);fill:var(--olive)}
+@media(max-width:860px){#story h1{grid-area:1/1/2/13}.camellia{grid-area:2/3/3/13;margin:0 0 -30px auto;width:210px}.letter{grid-area:3/1/4/13;rotate:none}.stampcol{grid-area:3/10/4/13}.bowl{grid-area:4/4/5/13;margin:-20px 0 0 auto;width:250px;rotate:3deg}}
+</style>
+<section class="sheet" id="story" data-view="our-story" tabindex="-1"><div class="wrap">
+  <h1 class="script reveal"><span>Our </span><span>Story</span></h1>
+  <svg class="ink camellia draw" viewBox="0 0 400 330" aria-hidden="true">
+    <path pathLength="1" d="M20 306c70-24 120-66 176-120 40-38 88-70 160-92"/>
+    <path pathLength="1" d="M196 186c-34-10-58-38-58-74 0-34 26-58 60-58 38 0 66 28 66 64 0 38-30 66-68 68Z"/>
+    <path pathLength="1" d="M200 60c-22 12-30 34-22 54 14-14 38-14 50 2 12-18 6-44-28-56M178 114c-18 4-28 16-28 34 22 8 40 0 50-14M228 116c14 8 22 20 18 36-18 6-36 0-46-16M200 134c-8 14-8 30 2 46"/>
+    <path pathLength="1" d="M186 104c-4-10-2-18 4-24M198 100c0-12 2-20 8-26M210 106c4-8 10-14 18-16M192 118c4 6 12 6 16 0"/>
+    <path pathLength="1" d="M136 232c-34-26-70-28-104-10 30 28 68 32 104 10ZM136 232c-34-10-68-12-104-10M112 226l-14-12M90 223l-14-9M108 230l-18 10"/>
+    <path pathLength="1" d="M282 124c4-42 28-70 68-84 10 42-14 74-68 84ZM282 124c18-32 40-60 68-84M304 92l-4-18M322 70l-2-16M302 96l20 2"/>
+    <path pathLength="1" d="M250 146c40 20 78 18 112-10-38-18-78-16-112 10ZM250 146c38-8 74-12 112-10M288 140l14-10M318 137l12-8M296 142l16 12"/>
+    <path pathLength="1" d="M92 264c10 18 26 28 48 28-6-20-22-30-48-28ZM60 40c4 10 10 14 20 16-10 2-16 8-18 18-4-10-10-14-20-16 10-2 16-8 18-18"/>
+  </svg>
+  <div class="stampcol" aria-hidden="true"><div class="stamp"><svg viewBox="0 0 120 150">
+    <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EDB3BF"/><stop offset=".5" stop-color="#F4EFE6"/><stop offset="1" stop-color="#9CBCE0"/></linearGradient>
+    <mask id="perf"><rect width="120" height="150" fill="#fff"/><g fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 10"><path d="M0 5V150M120 5V150M5 0H120M5 150H120"/></g></mask></defs>
+    <g mask="url(#perf)"><rect width="120" height="150" fill="#fcfaf5"/><rect x="11" y="11" width="98" height="128" fill="url(#sg)"/>
+    <text x="18" y="27">San Luis Obispo</text><text x="18" y="133">抹茶</text>
+    <g fill="none" stroke="#454638" stroke-width="1.3" stroke-linecap="round"><path d="M50 40h20v26H50zM49 66c-14 16-20 34-14 50 14 7 36 7 50 0 6-16 0-34-14-50M50 70h20M44 78c-5 14-7 26-3 40M52 72c-3 16-4 30-1 47M60 72v48M68 72c3 16 4 30 1 47M76 78c5 14 7 26 3 40M53 44v18M60 43v20M67 44v18"/></g></g>
+  </svg></div></div>
+  <div class="letter">
+    <p>Kissa Matcha was founded by two AAPI women in San Luis Obispo who shared a love for matcha and realized how difficult it was to find a really good cup in their college town.</p>
+    <p>What began as a shared appreciation for matcha became an opportunity to create something of their own: a pop-up dedicated to thoughtfully crafted, hand-whisked drinks, and bringing quality matcha to the San Luis Obispo community.</p>
+    <p>At Kissa, we believe matcha is more than just a drink. <mark>It's a moment to slow down, and something that brings people together.</mark></p>
+    <p>Every cup is made with intention, creativity, and care.</p>
+    <img src="art/kissa-logo.png" width="1400" height="402" alt="kissa." loading="lazy">
+  </div>
+  <figure class="print bowl" data-drift="-22"><img src="prints/bowl.webp" width="1000" height="844" alt="A dark bamboo chasen whisking bright green matcha in a handmade bowl" loading="lazy"></figure>
+</div></section>
+
+<style>
+#menu{background:radial-gradient(40% 26% at 88% 6%,rgb(178 211 191/.62),transparent),radial-gradient(34% 26% at 0 44%,rgb(156 188 224/.42),transparent),#f7f4ec}
+#menu .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 40px;margin-bottom:clamp(50px,9vh,110px)}
+#menu h1{font-size:clamp(96px,17vw,264px);line-height:.78;padding-bottom:.1em;margin-bottom:0}
+#menu .top p{font-size:clamp(20px,2vw,29px);font-weight:700;letter-spacing:-.035em;padding-bottom:.35em}
+.drinks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,8vw,130px)}
+.drinks li{display:grid;grid-template-columns:clamp(112px,13vw,190px) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:center;padding-block:clamp(20px,3.4vh,40px)}
+.drinks li:nth-child(even){translate:0 clamp(40px,7vw,110px)}
+.cup{position:relative;display:block}
+.cup::before,.cup::after{content:"";position:absolute;border-radius:50%;filter:url(#blot);mix-blend-mode:multiply}
+.cup::before{inset:4% -14% 22% 6%;background:radial-gradient(closest-side,var(--w1) 40%,color-mix(in srgb,var(--w1) 55%,transparent) 78%,transparent)}
+.cup::after{inset:46% 24% -6% -18%;background:radial-gradient(closest-side,var(--w2) 30%,color-mix(in srgb,var(--w2) 55%,transparent) 76%,transparent)}
+.cup img{position:relative;z-index:1;display:block;width:100%;height:auto;transition:rotate 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%}
+li:hover .cup img{rotate:-2.5deg}
+.drinks h2{font:700 clamp(21px,2vw,30px)/1.06 var(--sans);letter-spacing:-.045em}
+.drinks p{margin-top:8px;font-size:16px;line-height:1.4}
+.drinks .pay{display:flex;align-items:baseline;gap:18px;margin-top:12px}
+.drinks .price{font:400 34px/1 var(--script);letter-spacing:-.03em}
+.link{border:0;padding:12px 0;background:linear-gradient(90deg,var(--pink),var(--blue),var(--mint)) 0 calc(100% - 9px)/100% 3px no-repeat;color:inherit;font:700 15px/1.2 var(--sans);cursor:pointer;transition:background-size .9s}
+.link:hover{background-size:40% 3px}.link:disabled{background:none;font-weight:400;cursor:default}
+#to-order{margin-top:14px}
+.gone .cup img{opacity:.45}
+.oat{display:flex;align-items:flex-end;justify-content:flex-end;gap:14px;margin-top:clamp(90px,12vw,190px);font-size:19px;font-weight:700;letter-spacing:-.03em}
+.oat svg{width:58px;stroke:#8d8a5b}
+.squig{position:absolute;right:2%;top:clamp(20px,5vw,70px);width:clamp(90px,13vw,190px);stroke:#5f86b3}
+@media(max-width:860px){.drinks{grid-template-columns:minmax(0,1fr)}.drinks li:nth-child(even){translate:none;grid-template-columns:minmax(0,1fr) clamp(112px,32vw,170px)}.drinks li:nth-child(even) .cup{order:2}.oat{margin-top:44px}.drinks li{grid-template-columns:clamp(112px,32vw,170px) minmax(0,1fr)}}
+</style>
+<section class="sheet" id="menu" data-view="menu" tabindex="-1"><div class="wrap">
+  <svg class="ink squig draw" viewBox="0 0 200 150" aria-hidden="true"><path pathLength="1" d="M8 96c22-52 60-60 66-28 5 28-30 36-32 10-2-34 48-58 82-36 24 16 14 46-8 44-20-2-16-30 8-40 22-9 44-4 62 10"/><path pathLength="1" d="M176 42l12 15-18 6M60 128c16 6 34 6 50 0"/></svg>
+  <div class="top"><h1 class="script reveal">menu.</h1><p>everything handwhisked.</p><a class="link" id="to-order" data-go="order" href="order/" hidden>Go to your order</a></div>
+  <ul class="drinks" id="drinks"></ul>
+  <div class="oat"><svg class="ink draw" viewBox="0 0 60 90" aria-hidden="true"><path pathLength="1" d="M20 88c2-30 4-52 26-74"/><path pathLength="1" d="M46 14c8 2 10 10 6 18-6-4-9-10-6-18ZM40 20c-2 8 2 14 8 18 2-8-2-14-8-18ZM33 30c-3 8 0 15 6 19 2-8 0-15-6-19ZM28 42c-4 7-2 14 3 19 3-7 2-14-3-19Z"/><path pathLength="1" d="M20 72C10 66 6 56 6 44c10 6 14 16 14 28"/></svg><p>All drinks served w/ oat milk!</p></div>
+</div></section>
+
+<style>
+#order-page{background:radial-gradient(48% 40% at 100% 20%,rgb(200 188 228/.55),transparent),radial-gradient(50% 44% at 0 74%,rgb(237 179 191/.66),transparent),radial-gradient(40% 30% at 60% 100%,rgb(156 188 224/.5),transparent),var(--paper)}
+#order-page .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(40px,7vw,120px);align-items:start}
+#order-page h1{grid-column:1/-1}
+#order-page .lede{grid-column:1/-1;margin-top:calc(-1*clamp(10px,2.4vw,44px));font-size:clamp(18px,1.6vw,23px);font-weight:700;letter-spacing:-.03em;line-height:1.3;max-width:30em}
+fieldset{border:0;margin:0 0 44px;padding:0}
+legend,.lab{display:block;padding:0;font-size:20px;font-weight:700;letter-spacing:-.035em;margin-bottom:8px}
+.lab small,legend small{font-size:14px;font-weight:400;letter-spacing:0}
+.pick li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:9px 0;border-bottom:1px dashed rgb(69 70 56/.4)}
+.pick img{width:44px;height:52px;object-fit:contain}
+.pick b{letter-spacing:-.02em;line-height:1.2}.pick .off{opacity:.55}
+.qty{display:flex;align-items:center}
+.qty button{width:44px;height:44px;border:0;background:none;color:inherit;font:400 27px/1 var(--script);cursor:pointer;border-radius:50% 46% 52% 48%;transition:background .6s}
+.qty button:hover:not(:disabled){background:var(--pink)}.qty button:disabled{opacity:.3;cursor:default}
+.qty output{min-width:1.6em;text-align:center;font-weight:700}
+.field{margin-bottom:34px}
+input,textarea{width:100%;padding:10px 2px;border:0;border-bottom:1.5px solid var(--olive);border-radius:0;background:none;color:inherit;font:400 18px/1.4 var(--sans)}
+textarea{min-height:94px;resize:vertical;border:0;background:linear-gradient(transparent 31px,rgb(69 70 56/.45) 31px) 0 0/100% 32px local;line-height:32px;padding:0 2px}
+input:focus,textarea:focus{outline:0;border-color:#5f86b3;box-shadow:0 3px 0 -1px var(--blue)}
+.err{min-height:0;font-size:15px;font-weight:700;color:#9b3f50;margin-top:6px}
+.err:empty{display:none}
+.slip{position:sticky;top:92px;rotate:1.4deg}
+.slip>div{padding:34px 26px 34px}
+.slip img{display:block;width:120px;height:auto;margin:0 auto 18px}
+.slip .rows{border-block:1px dashed rgb(69 70 56/.55);padding:12px 0;min-height:86px;font-size:15px}
+.slip .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:6px 0}
+.slip .rows small{grid-column:1/-1;font-size:14px}
+.slip dl{font-size:15px}
+.slip .tot{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.go{display:block;width:100%;margin-top:26px;padding:17px 20px;border:0;border-radius:48% 52% 50% 50%/60% 56% 48% 44%;background:linear-gradient(100deg,var(--pink),#f3d9d2 30%,var(--lav) 58%,var(--blue) 80%,var(--mint)) 0/220% 100%;color:var(--olive);font:700 19px/1.2 var(--sans);letter-spacing:-.03em;cursor:pointer;transition:background-position 1.6s ease;box-shadow:inset 0 2px 5px rgb(255 255 255/.85),inset 0 -5px 9px rgb(69 70 56/.10),0 8px 16px -9px rgb(69 70 56/.5)}
+.go:hover{background-position:90% 0}.go:disabled{opacity:.6;cursor:default}
+.msg{margin-top:16px;font-size:15px;line-height:1.4;font-weight:700}
+.msg:empty{display:none}
+.payhow p{max-width:34em}.payhow p+p{margin-top:8px}.payhow .link{padding:4px 0;font-size:17px;background-position:0 calc(100% - 1px)}
+.lede p+p{margin-top:4px;font-weight:400;font-size:17px;letter-spacing:-.01em}.lede p a{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--pink);text-underline-offset:4px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#when:not(:empty){margin-bottom:4px}
+[hidden]{display:none!important}
+@media(max-width:860px){#order-page .wrap{grid-template-columns:minmax(0,1fr)}.slip{position:relative;top:0;rotate:none}#order-page .lede{margin-top:-10px}}
+@media(max-width:430px){.pick li{grid-template-columns:36px minmax(0,1fr) auto;gap:4px 10px}.pick img{width:36px;grid-row:span 2}.pick .p{grid-column:2;grid-row:2}.pick .qty{grid-column:3;grid-row:1/3}}
+</style>
+<section class="sheet" id="order-page" data-view="order" tabindex="-1"><div class="wrap">
+  <h1 class="script reveal">Order</h1>
+  <div class="lede"><p id="lede">Order ahead and pick up at the pop-up.</p><p>Pop-up days are posted on Instagram, <a href="https://www.instagram.com/kissamatchacafe/" target="_blank" rel="noopener noreferrer">@kissamatchacafe</a>.</p><button type="button" class="link" id="last" hidden></button></div>
+  <form id="order-form" novalidate>
+    <fieldset id="f-items"><legend>Your drinks</legend><ul class="pick" id="pick"></ul><p class="err" id="e-items" role="alert"></p></fieldset>
+    <div class="field"><label class="lab" for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+    <div class="field"><label class="lab" for="instagram">Instagram handle</label><input id="instagram" name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" required aria-describedby="e-instagram"><p class="err" id="e-instagram" role="alert"></p></div>
+    <div class="field"><label class="lab" for="time">Pickup time</label><p id="when"></p><input id="time" name="time" maxlength="40" autocomplete="off" required aria-describedby="when e-time"><p class="err" id="e-time" role="alert"></p></div>
+    <div class="field"><label class="lab" for="notes">Anything we should know? <small>(optional)</small></label><textarea id="notes" name="notes" maxlength="400"></textarea></div>
+    <section class="payhow"><h2 class="lab">Payment</h2><p><b>Pay right away to secure your order.</b> We take Venmo.</p><p>Place your order first. The next page gives you your order number and a Venmo link with the total filled in.</p></section>
+    <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  </form>
+  <aside class="receipt slip" id="slip" aria-label="Order summary"><div>
+    <img src="art/kissa-logo.png" width="1400" height="402" alt="" loading="lazy">
+    <ul class="rows" id="rows"></ul>
+    <dl class="tot"><dt>Total</dt><dd id="s-tot"></dd></dl>
+    <dl><dt>Name</dt><dd id="s-name"></dd><dt>Pickup time</dt><dd id="s-time"></dd></dl>
+    <button class="go" id="go" type="submit" form="order-form">Place Order</button>
+    <p class="msg" id="msg" role="status"></p>
+  </div></aside>
+</div></section>
+
+<style>
+#receipt{background:radial-gradient(44% 34% at 84% 14%,rgb(156 188 224/.62),transparent),radial-gradient(42% 40% at 6% 34%,rgb(237 179 191/.7),transparent),radial-gradient(50% 34% at 60% 100%,rgb(178 211 191/.7),transparent),var(--paper)}
+#slate{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,6vw,100px);align-items:start;max-width:1080px}
+#slate h1{grid-column:1/-1;font-size:clamp(44px,6.4vw,96px);text-wrap:balance}
+.plain{grid-column:1/-1;max-width:34em}.plain p{margin-top:26px;font-size:20px}
+.tick{rotate:-1deg}.tick>div{padding:38px 28px 40px;font-size:16px}
+.tick img{display:block;width:150px;height:auto;margin-bottom:26px}
+.tick h2{font-size:20px;letter-spacing:-.035em;padding-bottom:10px}
+.tick .rows{border-block:1px dashed rgb(69 70 56/.55);padding:10px 0}
+.tick .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:6px 0}.tick .rows small{grid-column:1/-1;font-size:15px}
+.tick .tot{font-size:26px;font-weight:700;letter-spacing:-.035em;padding-bottom:14px;border-bottom:1px dashed rgb(69 70 56/.55)}
+.tick dd{overflow-wrap:anywhere}
+.chop{position:absolute;right:22px;top:20px;display:grid;place-content:center;justify-items:center;width:112px;height:112px;rotate:11deg;border:2.5px solid #b34d63;border-radius:50% 47% 52% 48%;color:#b34d63;line-height:1.1;filter:url(#wobble);mix-blend-mode:multiply}
+.chop::before{content:"";position:absolute;inset:5px;border:1px solid;border-radius:inherit}
+.chop b{font-size:25px;letter-spacing:-.04em}.chop small{font-size:13px;font-weight:700}
+.chop.paid{color:#4c6f2c;border-color:#4c6f2c}
+.after{font-size:17px}.after section{margin-top:34px}.after h2{font-size:26px;letter-spacing:-.04em;margin-bottom:8px}.after p+p{margin-top:12px}
+.state{font-size:20px;line-height:1.35}.state b{display:block;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.045em;margin-bottom:6px}
+.big{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font-size:clamp(25px,2.6vw,34px);font-weight:700;letter-spacing:-.045em;border-block:1px dashed rgb(69 70 56/.55);padding:12px 0}
+.after a.go{text-align:center;margin:18px 0 6px}
+.after address{font-style:normal;font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.02em;white-space:pre-line;margin-bottom:10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px 26px}
+.after>.acts{margin-top:34px}.bye{font-weight:700}
+a.link{display:inline-block}
+@media(max-width:860px){#slate{grid-template-columns:minmax(0,1fr)}.tick{rotate:none}}
+</style>
+<section class="sheet" id="receipt" data-view="receipt" tabindex="-1"><div class="wrap" id="slate" aria-live="polite"></div></section>
+</main>
+
+<style>
+footer{position:relative;z-index:4;padding:clamp(50px,9vh,100px) var(--pad) 40px;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:flex-end}
+footer img{width:min(100%,460px);height:auto;display:block}
+.gram{display:inline-flex;align-items:center;margin-left:-11px;font-size:20px}.gram:hover svg{stroke:url(#pearl);rotate:-8deg}
+footer p{font-weight:700;letter-spacing:-.02em;line-height:1.35}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{-webkit-mask:none;mask:none}.draw path{stroke-dashoffset:0}}
+</style>
+<canvas id="bub" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<footer><img src="art/kissa-logo.png" width="1400" height="402" alt="kissa." loading="lazy"><p>find us on instagram ♡<br><a class="gram" href="https://www.instagram.com/kissamatchacafe/" target="_blank" rel="noopener noreferrer" aria-label="@kissamatchacafe on Instagram, opens in a new tab"><span class="ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></span>@kissamatchacafe</a></p></footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="config.js"></script>
+<script src="router.js"></script>
+<script src="bubbles.js"></script>
+<script src="shop.js"></script>
+<script src="pearl.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

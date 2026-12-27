@@ -56,4 +56,35 @@
     a.appendChild(make('span', { textContent: li.getAttribute('data-handle') || 'Open profile' }));
     li.textContent = ''; li.appendChild(a);
   });
+
+  /* ---------- link to the live Kissa Matcha site ---------- */
+  [].forEach.call(document.querySelectorAll('[data-live-site]'), function (d) {
+    var url = clean(d.getAttribute('data-live-site'));
+    if (url) d.appendChild(make('a', { className: 'button', href: url, target: '_blank', rel: 'noopener', textContent: 'Visit the website' }));
+  });
+
+  /* ---------- hide unfinished parts (switched on in settings.js) ---------- */
+  if (window.SHOW_PLACEHOLDERS === false) {
+    var all = function (q, el) { return [].slice.call((el || document).querySelectorAll(q)); };
+    var gone = function (e) { if (e && e.parentNode) e.parentNode.removeChild(e); };
+    var sections = all('main .project').map(function (s) { return { el: s, slots: all('.slot', s).length }; });
+    all('.slot.is-empty').forEach(gone);
+    all('dd.todo').forEach(function (d) { gone(d.previousElementSibling); gone(d); });
+    all('[data-social] .todo').forEach(function (t) { gone(t.closest('li')); });
+    all('main .todo').forEach(gone);
+    all('.tag').forEach(function (t) { if (t.parentNode.tagName === 'FIGCAPTION') { var b = t.nextElementSibling; if (b && b.tagName === 'BR' && !t.parentNode.textContent.replace(t.textContent, '').trim()) gone(b); } });
+    all('figcaption, dl.facts, .media, main p').forEach(function (e) { if (!e.textContent.trim() && !e.querySelector('img, video, iframe, a')) gone(e); });
+    all('main .full').forEach(function (f) { if (!f.querySelector('.slot, table, .flow')) gone(f); });
+    sections.forEach(function (s) {              // a project with no media and no written details is not ready to show
+      if (s.slots && !s.el.querySelector('.slot, dd, table, .flow, .hello')) gone(s.el);
+      else if (!s.el.querySelector('.media, .slot, .links, .buttons, .big-mail')) s.el.classList.add('text-only');
+    });
+    var wrap = document.querySelector('main .wrap');
+    if (wrap && !wrap.querySelector('.project')) {
+      var sec = make('section', { className: 'project text-only' }), box = make('div', { className: 'about-it' });
+      box.appendChild(make('h2', { textContent: 'New work is on its way' }));
+      box.appendChild(make('p', { textContent: 'This part of the pond is still filling up. Follow another fish below to see more.' }));
+      sec.appendChild(box); wrap.appendChild(sec);
+    }
+  }
 })();

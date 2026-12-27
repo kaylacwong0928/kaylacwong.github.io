@@ -186,6 +186,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 .slot.is-empty .frame { border: 1.5px dashed #6e8f80; background: radial-gradient(120% 90% at 80% 100%, color-mix(in srgb, var(--tint) 55%, transparent), transparent 70%), var(--mist); }
 .empty { padding: 1rem .75rem; text-align: center; font-size: .9375rem; line-height: 1.4; }
 .empty b { display: block; }
+.portrait .frame > img { object-position: 50% 0; }
 .frame > img, .frame > video, .frame > iframe { width: 100%; height: 100%; object-fit: cover; border: 0; }
 .frame > video { object-fit: contain; background: #12302d; }
 .frame > a { position: absolute; inset: 0; display: grid; place-items: end start; padding: 12px; }
@@ -196,10 +197,14 @@ figcaption { margin-top: .6rem; font-size: .9688rem; line-height: 1.45; color: v
 
 .project > .full { margin-top: 28px; }
 
+.draft { background: var(--ink); color: var(--cream); font-family: var(--text); line-height: 1.6; margin-bottom: .5rem; }
+@media (min-width: 900px) { .project.text-only { grid-template-columns: minmax(0, 1fr); } }
+
 /* one-week calendar */
 .week { width: 100%; border-collapse: collapse; margin-top: 1rem; }
 .week th, .week td { text-align: left; vertical-align: top; padding: .85rem 1rem .85rem 0; border-bottom: 1px solid var(--reed); }
-.week tbody th { font: 400 1.1875rem/1.4 var(--display); width: 9rem; }
+.week tbody th { font: 400 1.1875rem/1.4 var(--display); width: 8.5rem; }
+.week td:nth-child(2) { width: 36%; }
 @media (max-width: 599px) {
   .week thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .week tr { display: block; padding: .8rem 0; border-bottom: 1px solid var(--reed); } .week th, .week td { display: block; border: 0; padding: .1rem 0; width: auto !important; }
@@ -263,3 +268,12 @@ figcaption { margin-top: .6rem; font-size: .9688rem; line-height: 1.45; color: v
   .petal { rotate: var(--r, 20deg); }
   @view-transition { navigation: none; }
 }
+
+.buttons:empty { display: none; }
+
+.poster { --ar: 3 / 4; }
+.media.one { max-width: 350px; }
+@media (max-width: 599px) { .media.one { max-width: 300px; } .media.six > :nth-child(3) { grid-column: auto; width: auto; justify-self: stretch; } }
+
+.sheet { --ar: 1675 / 651; } .via { --ar: 730 / 474; }
+.group { --ar: 2048 / 1316; }
